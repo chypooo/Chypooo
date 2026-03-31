@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chypooo - Future of Video Sharing</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo" onclick="showPage('home')">Chypooo<span>.</span></div>
+        </div>
+        <div class="nav-center">
+            <div class="search-box">
+                <input type="text" placeholder="Cari video favoritmu..." id="searchInput">
+                <button><i data-lucide="search"></i></button>
+            </div>
+        </div>
+        <div class="nav-right">
+            <button class="btn-upload" onclick="openModal('uploadModal')">
+                <i data-lucide="plus-circle"></i> <span>Upload</span>
+            </button>
+            <button class="btn-icon"><i data-lucide="bell"></i></button>
+            <div class="user-profile" onclick="showPage('profile')">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="User">
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="side-link active" onclick="showPage('home')">
+                <i data-lucide="home"></i> <span>Beranda</span>
+            </div>
+            <div class="side-link">
+                <i data-lucide="trending-up"></i> <span>Trending</span>
+            </div>
+            <div class="side-link" onclick="showPage('profile')">
+                <i data-lucide="play-square"></i> <span>Video Saya</span>
+            </div>
+            <hr>
+            <div class="side-link" onclick="openModal('authModal')">
+                <i data-lucide="log-in"></i> <span>Login</span>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="main-content" id="mainContent">
+            <!-- Halaman akan di-render di sini oleh JavaScript -->
+        </main>
+    </div>
+
+    <!-- MODAL UPLOAD -->
+    <div id="uploadModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('uploadModal')">&times;</span>
+            <h2>Upload Video</h2>
+            <form id="uploadForm">
+                <div class="form-group">
+                    <label>Judul Video</label>
+                    <input type="text" id="upTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>Pilih File Video (URL Thumbnail Simulasi)</label>
+                    <input type="text" id="upThumb" placeholder="https://source.unsplash.com/random/800x450" required>
+                </div>
+                <div class="form-group">
+                    <label>Deskripsi</label>
+                    <textarea id="upDesc" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Publikasikan</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL AUTH -->
+    <div id="authModal" class="modal">
+        <div class="modal-content small">
+            <span class="close" onclick="closeModal('authModal')">&times;</span>
+            <h2>Selamat Datang</h2>
+            <p>Masuk ke Chypooo untuk berbagi kreativitas.</p>
+            <form>
+                <input type="email" placeholder="Email" class="input-auth">
+                <input type="password" placeholder="Password" class="input-auth">
+                <button type="button" class="btn-primary" onclick="closeModal('authModal')">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>
